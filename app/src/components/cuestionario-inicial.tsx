@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  ActivityIndicator, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
@@ -184,6 +184,17 @@ export default function CuestionarioInicial({ visible, onCerrar, cerrable }: {
             para que cada rutina sea a tu medida.
           </Text>
           <Text style={styles.ayuda}>Toma menos de un minuto.</Text>
+          {!cuestionario && Platform.OS === 'web' ? (
+            <View style={styles.proyecto}>
+              <Text style={styles.proyectoEtiqueta}>Sobre esta demo</Text>
+              <Text style={styles.proyectoFrase}>Kinetia arma tu rutina con IA, siempre dentro de límites seguros.</Text>
+              <Text style={styles.proyectoDato}>Proyecto de título de Karla Acuña Bravo · Duoc{'\u00A0'}UC, 2026.</Text>
+              <Text style={styles.proyectoLink} accessibilityRole="link"
+                onPress={() => Linking.openURL('https://github.com/sharkz14/kinetia')}>
+                Ver el código en GitHub
+              </Text>
+            </View>
+          ) : null}
         </>);
       case 'nombre':
         return (<>
@@ -395,6 +406,12 @@ const styles = StyleSheet.create({
   titulo: { ...TIPO.tituloPantalla, color: T.texto },
   texto: { ...TIPO.cuerpo, fontSize: 16, lineHeight: 24, color: T.texto },
   ayuda: { ...TIPO.apoyo, fontSize: 14, lineHeight: 20, color: T.suave },
+  proyecto: { marginTop: 32, padding: 18, borderRadius: 16, backgroundColor: T.superficieAlta, gap: 6 },
+  proyectoEtiqueta: { ...TIPO.etiqueta, color: T.suave },
+  proyectoFrase: { ...TIPO.tituloTarjeta, color: T.texto },
+  proyectoDato: { ...TIPO.apoyo, color: T.suave },
+  proyectoLink: { ...TIPO.apoyo, fontWeight: '600', color: T.acentoTexto, marginTop: 4, textDecorationLine: 'underline',
+    alignSelf: 'flex-start', borderRadius: 6, paddingHorizontal: 2 },
   etiqueta: { fontSize: 15, fontWeight: '600', color: T.texto },
   campo: {
     minHeight: 56, borderRadius: 16, borderWidth: 1.5, borderColor: T.borde, backgroundColor: T.superficieAlta,

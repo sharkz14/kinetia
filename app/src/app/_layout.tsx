@@ -1,4 +1,5 @@
 import { DefaultTheme, ThemeProvider } from 'expo-router';
+import Head from 'expo-router/head';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 
@@ -16,6 +17,7 @@ SplashScreen.preventAutoHideAsync();
 export default function TabLayout() {
   return (
     <ThemeProvider value={TEMA}>
+      <Head><title>Kinetia · Rutinas de fuerza para baile urbano con IA</title></Head>
       <StatusBar style="dark" />
       <AnimatedSplashOverlay />
       <PerfilProvider>
