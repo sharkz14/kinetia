@@ -1,0 +1,45 @@
+# Kinetia · archivos que nunca se suben
+
+# Secretos y configuración local (la plantilla .env.example sí se sube)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+credentials*.json
+
+# Cloudflare / Wrangler (estado local y secretos de desarrollo)
+.wrangler/
+
+# Dependencias y compilados
+node_modules/
+.expo/
+dist/
+dist-web/
+dist-web-*/
+web-build/
+**/pruebas/build/
+*.tsbuildinfo
+
+# Paquetes de la app y respaldos
+*.apk
+*.aab
+*.zip
+respaldo_*
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+npm-debug.*
+yarn-debug.*
+yarn-error.*
